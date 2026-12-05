@@ -1,0 +1,9 @@
+history-timestamp() {
+    if [ -z "$HISTTIMEFORMAT" ]; then
+        export HISTTIMEFORMAT=$'%F %T\t'
+        echo "History timestamps enabled"
+    else
+        unset HISTTIMEFORMAT
+        echo "History timestamps disabled"
+    fi
+}
