@@ -1,5 +1,4 @@
-pathmunge()
-{
+pathmunge() {
     binary=$(which egrep)
 
     if [[ ! $(echo $PATH | "${binary}" -q "(^|:)${1}($|:)") ]]; then

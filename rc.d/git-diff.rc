@@ -1,2 +1,3 @@
 alias git-diff='git diff'
 alias g-diff='git diff'
+alias gd='git diff'

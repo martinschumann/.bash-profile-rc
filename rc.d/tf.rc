@@ -1,1 +1,1 @@
-alias tf='tail -f'
+alias tf='tail -n 1000 -f'

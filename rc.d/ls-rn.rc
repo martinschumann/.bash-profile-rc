@@ -5,3 +5,5 @@ ls-rn() {
         -exec ls -ldah "${BASH_RC_LS_COLOR_OPTIONS[@]}" {} + |
         less -KRF
 }
+
+alias lsrn='ls-rn'
