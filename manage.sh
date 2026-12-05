@@ -9,9 +9,9 @@ custom="$directory/rc.d-custom"
 
 usage() {
     printf '%s\n' \
-        'Usage: ./manage.sh activate NAME' \
-        '       ./manage.sh deactivate NAME' \
-        '       ./manage.sh ls [all|active|available]'
+        'Usage: ./manage.sh enable NAME' \
+        '       ./manage.sh disable NAME' \
+        '       ./manage.sh ls [all|enabled|available]'
 }
 
 valid_name() {
@@ -62,7 +62,7 @@ list_inventory_view() {
             }
 
             available[name] = 1
-            printf "%s [%s]\n", $0, (name in selected ? "active" : "inactive")
+            printf "%s [%s]\n", $0, (name in selected ? "enabled" : "disabled")
         }
 
         END {
@@ -80,7 +80,7 @@ list_inventory_view() {
     ' "$input" -
 }
 
-list_active() {
+list_enabled() {
     [[ -f "$config" ]] || exit 0
 
     while IFS= read -r name || [[ -n "$name" ]]; do
@@ -97,14 +97,14 @@ list_active() {
 }
 
 case "${1:-}" in
-    activate|deactivate)
+    enable|disable)
         if [[ $# -ne 2 ]] || ! valid_name "$2"; then
             usage >&2
             exit 2
         fi
 
         name=$2
-        if [[ $1 == activate && ! -f "$bundled/$name.rc" && ! -f "$custom/$name.rc" ]]; then
+        if [[ $1 == enable && ! -f "$bundled/$name.rc" && ! -f "$custom/$name.rc" ]]; then
             printf 'Unknown snippet: %s\n' "$name" >&2
             exit 1
         fi
@@ -126,11 +126,11 @@ case "${1:-}" in
         if ! awk -v action="$1" -v name="$name" '
             $0 == name {
                 found = 1
-                if (action == "deactivate") next
+                if (action == "disable") next
             }
             { print }
             END {
-                if (action == "activate" && !found) print name
+                if (action == "enable" && !found) print name
             }
         ' "$input" > "$temp"; then
             exit 1
@@ -158,7 +158,7 @@ case "${1:-}" in
 
         case "${2-all}" in
             all|available) list_inventory_view "${2-all}" ;;
-            active)        list_active ;;
+            enabled)        list_enabled ;;
             *)
                 usage >&2
                 exit 2
